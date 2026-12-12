@@ -204,6 +204,50 @@
     return gisPromise;
   }
 
+  function makeNonce() {
+    const bytes = new Uint8Array(16);
+    if (window.crypto && crypto.getRandomValues) {
+      crypto.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function startGoogleRedirectLogin() {
+    const redirectUri = window.location.origin + window.location.pathname;
+    const nonce = makeNonce();
+    try {
+      sessionStorage.setItem("ai_office_oauth_nonce", nonce);
+    } catch (_) {
+      /* noop */
+    }
+    const params = new URLSearchParams({
+      client_id: CLIENT_ID,
+      redirect_uri: redirectUri,
+      response_type: "id_token",
+      scope: "openid email profile",
+      prompt: "select_account",
+      nonce,
+    });
+    window.location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + params.toString();
+  }
+
+  function consumeHashToken() {
+    const hash = window.location.hash || "";
+    if (!hash || hash.length < 2) return null;
+    const params = new URLSearchParams(hash.slice(1));
+    const idToken = params.get("id_token");
+    const error = params.get("error");
+    if (!idToken && !error) return null;
+    try {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (_) {
+      /* noop */
+    }
+    return { idToken, error };
+  }
+
   async function initLogin() {
     if (!RELAY_URL) {
       setLoginNote("RELAY_URL 이 아직 설정되지 않았어요. config.js 에 Render 주소를 넣어 주세요.");
@@ -213,35 +257,14 @@
       setLoginNote("GOOGLE_CLIENT_ID 가 아직 설정되지 않았어요. config.js 를 채워 주세요.");
       return;
     }
-    try {
-      await loadGis();
-    } catch (error) {
-      setLoginNote(error.message);
-      return;
-    }
-    if (!window.google || !google.accounts || !google.accounts.id) {
-      setLoginNote("Google 로그인을 사용할 수 없어요. 잠시 뒤 새로고침해 주세요.");
-      return;
-    }
-    google.accounts.id.initialize({
-      client_id: CLIENT_ID,
-      callback: onGoogleCredential,
-      auto_select: false,
-      cancel_on_tap_outside: true,
-      ux_mode: "popup",
-    });
     const slot = $("gsi-button");
     slot.innerHTML = "";
-    google.accounts.id.renderButton(slot, {
-      type: "standard",
-      theme: "filled_black",
-      size: "large",
-      shape: "pill",
-      text: "signin_with",
-      logo_alignment: "left",
-      locale: "ko",
-      width: 260,
-    });
+    const btn = el("button", "primary", "Google 계정으로 로그인");
+    btn.type = "button";
+    btn.style.width = "260px";
+    btn.style.margin = "0 auto";
+    btn.addEventListener("click", startGoogleRedirectLogin);
+    slot.appendChild(btn);
     setLoginNote("");
   }
 
@@ -720,6 +743,17 @@
           ? "RELAY_URL 이 아직 설정되지 않았어요. config.js 를 채워 주세요."
           : "GOOGLE_CLIENT_ID 가 아직 설정되지 않았어요. config.js 를 채워 주세요."
       );
+    }
+
+    const hashResult = consumeHashToken();
+    if (hashResult) {
+      showView("login");
+      if (hashResult.error) {
+        setLoginNote("Google 로그인에 실패했어요 (" + hashResult.error + "). 다시 시도해 주세요.");
+      } else if (hashResult.idToken) {
+        onGoogleCredential({ credential: hashResult.idToken });
+      }
+      return;
     }
 
     state.session = loadSession();
