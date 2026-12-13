@@ -1,7 +1,8 @@
 /* AI 비서실 대시보드
  * - Google 로그인(GIS) → 세션 토큰은 sessionStorage 에만 보관
  * - 탭 1: 비서실 지시 (대상 선택 → 1회 질문, 25초 폴링, 화면에 띄우면 ack)
- * - 탭 2: 에이전트 채팅방 (28초마다 피드 동기화, 3인 말풍선, 자동 회의)
+ * - 탭 2: 에이전트 채팅방 (28초마다 피드 동기화, AI 말풍선, 자동 회의)
+ * - 받는 사람: 메타 뮤즈(agent-room)·피클(pickle)·큐(cue)·키링(kirin)·부이(vooy)
  */
 (function () {
   "use strict";
@@ -21,8 +22,14 @@
   const PERSONA = {
     pickle: { name: "피클", emoji: "🥒", cls: "pickle" },
     "agent-room": { name: "메타 뮤즈", emoji: "🎧", cls: "muse" },
+    cue: { name: "큐", emoji: "🎬", cls: "cue" },
+    kirin: { name: "키링", emoji: "🔑", cls: "kirin" },
+    vooy: { name: "부이", emoji: "⛵", cls: "vooy" },
     web: { name: "나", emoji: "🙂", cls: "me" },
   };
+
+  // 받는 사람으로 고를 수 있는 source (릴레이 /api/muse-chat/send 의 source 값)
+  const TARGETS = ["agent-room", "pickle", "cue", "kirin", "vooy"];
 
   const state = {
     session: null,
@@ -65,7 +72,8 @@
   }
 
   function otherName(source) {
-    return source === "pickle" ? "피클AI" : "메타 뮤즈";
+    // 회의 배지·대기 문구에 쓰는 이름. 피클만 "피클AI" 로 부른다.
+    return personaOf(source).name + (source === "pickle" ? "AI" : "");
   }
 
   function fmtTime(iso) {
@@ -565,7 +573,7 @@
       const turns = parseInt(sessionStorage.getItem(TURNS_KEY) || "", 10);
       state.turns = TURN_CHOICES.indexOf(turns) >= 0 ? turns : 4;
       const target = sessionStorage.getItem(TARGET_KEY);
-      if (target === "pickle" || target === "agent-room") {
+      if (TARGETS.indexOf(target) >= 0) {
         state.officeTarget = target;
         state.roomTarget = target;
       }

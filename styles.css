@@ -8,6 +8,15 @@
   --muse-bg: #eee8ff;
   --muse-ink: #2b2350;
   --muse-avatar: #c9b8ff;
+  --cue-bg: #fff1e3;
+  --cue-ink: #5a2c07;
+  --cue-avatar: #ffd0a3;
+  --kirin-bg: #e7f1ff;
+  --kirin-ink: #123361;
+  --kirin-avatar: #b3d2ff;
+  --vooy-bg: #e4f7fb;
+  --vooy-ink: #093b48;
+  --vooy-avatar: #a6e3f1;
   --ink: #191f28;
   --muted: #6b7684;
   --line: #e5e8eb;
@@ -130,6 +139,8 @@ button { font: inherit; cursor: pointer; }
 .field-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 
 .segmented { display: inline-flex; gap: 4px; background: #eef1f4; border-radius: 999px; padding: 3px; max-width: 100%; }
+/* 받는 사람이 5명이라 좁은 화면에서는 두 줄로 접어도 선택지는 모두 보이게 한다 */
+#office-target, #single-target { flex-wrap: wrap; row-gap: 4px; }
 .seg {
   border: 0; background: transparent; color: var(--muted);
   border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; white-space: nowrap;
@@ -172,6 +183,9 @@ button { font: inherit; cursor: pointer; }
 }
 .office-reply.pickle { background: var(--mint-bg); color: var(--mint-ink); }
 .office-reply.muse { background: var(--muse-bg); color: var(--muse-ink); }
+.office-reply.cue { background: var(--cue-bg); color: var(--cue-ink); }
+.office-reply.kirin { background: var(--kirin-bg); color: var(--kirin-ink); }
+.office-reply.vooy { background: var(--vooy-bg); color: var(--vooy-ink); }
 .office-state { margin-top: 8px; font-size: 12px; color: var(--muted); }
 .empty { margin: 18px 0; text-align: center; color: var(--muted); font-size: 13px; }
 
@@ -201,6 +215,9 @@ button { font: inherit; cursor: pointer; }
 }
 .avatar.pickle { background: var(--mint-avatar); }
 .avatar.muse { background: var(--muse-avatar); }
+.avatar.cue { background: var(--cue-avatar); }
+.avatar.kirin { background: var(--kirin-avatar); }
+.avatar.vooy { background: var(--vooy-avatar); }
 .avatar.me { background: var(--kakao); }
 .msg-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: min(78%, 480px); }
 .msg-name { font-size: 11px; color: var(--muted); padding-left: 2px; }
@@ -211,6 +228,9 @@ button { font: inherit; cursor: pointer; }
 .bubble.me { background: var(--kakao); color: var(--kakao-ink); border-top-right-radius: 4px; }
 .bubble.pickle { background: var(--mint-bg); color: var(--mint-ink); border-top-left-radius: 4px; }
 .bubble.muse { background: var(--muse-bg); color: var(--muse-ink); border-top-left-radius: 4px; }
+.bubble.cue { background: var(--cue-bg); color: var(--cue-ink); border-top-left-radius: 4px; }
+.bubble.kirin { background: var(--kirin-bg); color: var(--kirin-ink); border-top-left-radius: 4px; }
+.bubble.vooy { background: var(--vooy-bg); color: var(--vooy-ink); border-top-left-radius: 4px; }
 .meta { display: flex; align-items: center; gap: 6px; font-size: 10px; color: #adb5bd; }
 .msg.right .meta { justify-content: flex-end; }
 .turn-badge {
@@ -272,6 +292,11 @@ button { font: inherit; cursor: pointer; }
   .bubble { font-size: 13.5px; }
   .relay-badge { font-size: 11px; padding: 4px 10px; }
   .brand-sub { max-width: 46vw; }
+  /* 5명 선택지: 좁은 화면에서 두 줄로 고르게 나눠 담는다 */
+  #office-target { width: 100%; border-radius: 18px; padding: 4px; gap: 4px; }
+  #office-target .seg { flex: 1 1 28%; padding: 7px 9px; font-size: 12.5px; }
+  #single-target { border-radius: 14px; gap: 3px; }
+  #single-target .seg { padding: 5px 8px; font-size: 11.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

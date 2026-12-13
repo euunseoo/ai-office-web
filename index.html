@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#FEE500" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="피클 + 메타 뮤즈가 한 방에서 대화하는 AI 비서실 대시보드" />
-    <title>AI 비서실 · 피클 + 메타 뮤즈</title>
+    <meta name="description" content="피클·메타 뮤즈·큐·키링·부이가 한 방에서 대화하는 AI 비서실 대시보드" />
+    <title>AI 비서실 · 피클 · 메타 뮤즈 · 큐 · 키링 · 부이</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%82%EF%B8%8F%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -16,7 +16,7 @@
       <div class="login-card">
         <div class="login-emoji" aria-hidden="true">🗂️</div>
         <h1>AI 비서실</h1>
-        <p class="login-sub">피클 + 메타 뮤즈 · 4·6·8턴 자동 회의</p>
+        <p class="login-sub">피클 · 뮤즈 · 큐 · 키링 · 부이 · 4·6·8턴 자동 회의</p>
         <div id="gsi-button" class="gsi-slot"></div>
         <p id="login-note" class="login-note" role="status"></p>
         <p class="login-privacy">로그인 정보는 이 탭(sessionStorage)에만 보관되고, 창을 닫으면 사라져요.</p>
@@ -54,6 +54,9 @@
             <div id="office-target" class="segmented" role="group" aria-label="받는 사람">
               <button type="button" class="seg is-active" data-target="agent-room" aria-pressed="true">🎧 메타 뮤즈</button>
               <button type="button" class="seg" data-target="pickle" aria-pressed="false">🥒 피클</button>
+              <button type="button" class="seg" data-target="cue" aria-pressed="false">🎬 큐</button>
+              <button type="button" class="seg" data-target="kirin" aria-pressed="false">🔑 키링</button>
+              <button type="button" class="seg" data-target="vooy" aria-pressed="false">⛵ 부이</button>
             </div>
           </div>
           <label class="sr-only" for="office-input">지시 내용</label>
@@ -92,6 +95,9 @@
           <div id="single-target" class="segmented tiny" role="group" aria-label="받는 사람">
             <button type="button" class="seg is-active" data-target="agent-room" aria-pressed="true">🎧 메타 뮤즈</button>
             <button type="button" class="seg" data-target="pickle" aria-pressed="false">🥒 피클</button>
+            <button type="button" class="seg" data-target="cue" aria-pressed="false">🎬 큐</button>
+            <button type="button" class="seg" data-target="kirin" aria-pressed="false">🔑 키링</button>
+            <button type="button" class="seg" data-target="vooy" aria-pressed="false">⛵ 부이</button>
           </div>
           <div class="composer-row">
             <label class="sr-only" for="chat-input">메시지</label>
